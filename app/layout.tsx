@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "USD.ai Dashboard Clone",
-  description: "Clone of the USD.ai dashboard UI",
+  title: "EDITH Dashboard",
+  description: "EDITH dashboard UI",
 };
 
 export default function RootLayout({

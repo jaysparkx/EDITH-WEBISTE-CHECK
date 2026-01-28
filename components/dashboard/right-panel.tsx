@@ -35,15 +35,15 @@ export function RightPanel() {
                 </div>
             </div>
 
-            {/* USDai Card */}
+            {/* EDITH Card */}
             <div className="bg-card rounded-lg p-4 border border-card-border">
                 <div className="flex items-center gap-2 mb-3">
                     <div className="w-8 h-8 rounded-full bg-text-secondary flex items-center justify-center">
                         <span className="text-white text-xs font-bold">U</span>
                     </div>
                     <div>
-                        <h3 className="text-sm font-bold text-text-primary">USDai</h3>
-                        <p className="text-[10px] text-text-secondary">USD.ai Token</p>
+                        <h3 className="text-sm font-bold text-text-primary">EDITH</h3>
+                        <p className="text-[10px] text-text-secondary">EDITH Token</p>
                     </div>
                 </div>
 
@@ -58,7 +58,7 @@ export function RightPanel() {
                     </div>
                     <div className="flex justify-between text-[11px]">
                         <span className="text-text-secondary">Total Supply</span>
-                        <span className="text-text-primary font-medium">652M USDai</span>
+                        <span className="text-text-primary font-medium">652M EDITH</span>
                     </div>
                     <div className="flex justify-between text-[11px]">
                         <span className="text-text-secondary">APY</span>

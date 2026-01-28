@@ -1,17 +1,15 @@
 import { Sidebar } from '@/components/sidebar';
 import { ConnectWalletButton } from '@/components/connect-wallet-button';
-import { MetricCard } from '@/components/dashboard/metric-card';
-import { TVLChart } from '@/components/dashboard/tvl-chart';
-import { StakingChart } from '@/components/dashboard/staking-chart';
-import { ProofOfReserves } from '@/components/dashboard/proof-of-reserves';
-import { KeyRatios } from '@/components/dashboard/key-ratios';
+import { PriceChart } from '@/components/explorer/price-chart';
+import { AssetAllocation } from '@/components/explorer/asset-allocation';
+import { RecentActivity } from '@/components/explorer/recent-activity';
 
 export default function Home() {
   return (
     <div className="flex h-screen bg-background font-sans text-foreground overflow-hidden">
       <Sidebar />
 
-      {/* Main Content - Centered with Header */}
+      {/* Main Content - Centered */}
       <div className="flex-1 flex justify-center overflow-hidden">
         <main className="max-w-7xl overflow-auto p-8 w-full">
           {/* Header with Wallet Button */}
@@ -19,31 +17,39 @@ export default function Home() {
             <ConnectWalletButton />
           </div>
 
-          {/* Dashboard Content */}
-          <div className="space-y-6">
-            {/* Dashboard Charts */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 h-[450px]">
-              <MetricCard
-                title="Total Value Locked"
-                value="$656,078,040"
-              >
-                <TVLChart />
-              </MetricCard>
-
-              <MetricCard
-                title="Staking APY (USDa Staking Ratio)"
-                value="6.87%"
-                headerAction={<span className="text-lg font-bold text-accent-blue">(49%)</span>}
-              >
-                <StakingChart />
-              </MetricCard>
+          {/* Main Layout: Chart + Breakdown - Fixed Height */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 h-[400px]">
+            {/* Price Chart - Takes 2 columns */}
+            <div className="lg:col-span-2 h-full">
+              <PriceChart />
             </div>
 
-            {/* Bottom Section */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <ProofOfReserves />
-              <KeyRatios />
+            {/* Breakdown Section - Takes 1 column */}
+            <div className="h-full">
+              <div className="bg-card rounded-lg p-6 border border-border h-full flex flex-col justify-center">
+                <h3 className="text-sm font-medium text-text-secondary mb-6">Breakdown</h3>
+                <div className="space-y-6">
+                  <div>
+                    <p className="text-xs text-text-secondary mb-1">TPE (Total Protocol Earnings)</p>
+                    <p className="text-2xl font-bold text-text-primary">$8.50K</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-text-secondary mb-1">Total Assets Locked</p>
+                    <p className="text-2xl font-bold text-text-primary">20</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-text-secondary mb-1">Active Network Users</p>
+                    <p className="text-2xl font-bold text-text-primary">89</p>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
+
+          {/* Bottom Section - Asset Allocation & Recent Activity */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <AssetAllocation />
+            <RecentActivity />
           </div>
         </main>
       </div>

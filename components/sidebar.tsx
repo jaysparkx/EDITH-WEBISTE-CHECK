@@ -36,7 +36,7 @@ export function Sidebar() {
                             isExpanded ? "opacity-100" : "opacity-0"
                         )}
                     >
-                        USD.AI
+                        EDITH
                     </span>
                 </div>
             </div>
